@@ -11,6 +11,7 @@ $repoRoot = Split-Path -Parent $PSScriptRoot
 $out = Join-Path $repoRoot 'build'
 New-Item -ItemType Directory -Force -Path $out | Out-Null
 $appSources = @(Get-ChildItem (Join-Path $repoRoot 'src\app\*.cs') -File | Select-Object -ExpandProperty FullName)
+$appSources += "/resource:$repoRoot\src\app\MobilePage.html,BongoChat.MobilePage"
 $sharedSources = @(Get-ChildItem (Join-Path $repoRoot 'src\shared\*.cs') -File | Select-Object -ExpandProperty FullName)
 $bridgeSources = @(Get-ChildItem (Join-Path $repoRoot 'src\bridge\*.cs') -File | Select-Object -ExpandProperty FullName)
 if ($BridgeBinary) {

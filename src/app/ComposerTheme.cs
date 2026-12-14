@@ -174,6 +174,7 @@ namespace BongoChat
         {
             if (pendingRequest == null) return;
             string id = pendingRequest.id;
+            FinishMobileSend("uncertain", notice);
             if (sendCancellation != null) sendCancellation.Cancel();
             pendingRequest = null;
             PreservePendingDraft(restore);
@@ -204,6 +205,7 @@ namespace BongoChat
             if (result != null && result.id == pendingRequest.id && result.session == pendingRequest.session && result.room == pendingRequest.room)
             {
                 var completed = pendingRequest;
+                FinishMobileSend(result.accepted ? "accepted" : "rejected", result.error);
                 pendingRequest = null; // Clear pending state before any text/IME events can run.
                 if (sendCancellation != null) sendCancellation.Cancel();
                 if (result.accepted)
@@ -234,7 +236,7 @@ namespace BongoChat
             if (restore && !imeComposing && draftRevision == pendingClearRevision && composer.Text.Length == 0) composer.Text = text;
             else recoverableDrafts.Enqueue(text);
         }
-        private void RefreshMinimumHeight() { MinHeight = (updateShowNotice ? 744 : 704) + (recoverableDrafts.Count > 0 ? 36 : 0); }
+        private void RefreshMinimumHeight() { MinHeight = (headerCollapsed ? 480 : 704) + (updateShowNotice ? 40 : 0) + (recoverableDrafts.Count > 0 ? 36 : 0); }
         private void RecoverSendDraft()
         {
             if (pendingRequest != null || composer.Text.Length != 0 || recoverableDrafts.Count == 0) return;

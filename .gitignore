@@ -27,3 +27,7 @@ auto-chests.json.*.tmp
 other-chests.txt
 other-chests.json
 other-chests.json.*.tmp
+mobile-origin.txt
+mobile-fixture-url.txt
+
+header-layout.txt

@@ -1,16 +1,16 @@
 # Bongo Cat Chat Merger
 
-**[Windows版をダウンロード](https://github.com/RATOY-Jeong/bongo-cat-chat-merger/releases/latest)** · **バージョン0.4.12**
+**[Windows版をダウンロード](https://github.com/RATOY-Jeong/bongo-cat-chat-merger/releases/latest)** · **バージョン0.6.0**
 
 [한국어](README.md) · [English](README.en.md) · **日本語**
 
 Steam Bongo Catの同じ部屋の会話をまとめるWindows用チャットアプリです。別ウィンドウで会話を読み、そのまま送信できます。
 
-![日本語プレビュー](docs/assets/preview-ja.png)
+![Bongo Cat Chat Merger 0.6.0](docs/assets/preview-ja-060.png)
 
 ## はじめに
 
-1. 上のリンクから **BongoCatChatMerger-0.4.12.exe** をダウンロードして実行します。
+1. 上のリンクから **BongoCatChatMerger-0.6.0.exe** をダウンロードして実行します。
 2. 初回に言語を選択します。ゲームの場所と接続ファイルは自動で準備します。
 3. 案内が出たら **セットアップしてゲームを再起動** を押します。ゲームフォルダーへの書き込みに必要な場合はWindowsの権限確認が表示されます。
 4. Bongo Catで好きな部屋に入ると、チャットが接続されます。
@@ -23,6 +23,8 @@ Steam Bongo Catの同じ部屋の会話をまとめるWindows用チャットア�
 
 - 部屋の会話の受信と直接送信（Enterで送信、Shift+Enterで改行）
 - ゲームの絵文字画像、全文一致の鳴き声の非表示・回数集計
+- 上部設定の開閉・状態保存と小さなウィンドウ表示
+- Tailscaleの個人ネットワーク経由でスマホから閲覧・送信
 - ダークモード、最前面表示、透明度、テキスト選択・コピー
 - 名前・本文の検索と保存（通常の会話500件と鳴き声グループ）
 - 韓国語・英語・日本語の切り替えと設定保存
@@ -35,7 +37,7 @@ Steam Bongo Catの同じ部屋の会話をまとめるWindows用チャットア�
 
 起動時に1回、または **更新を確認** を押したときにGitHubの正式版を確認します。新しい版があればダウンロードページを案内します。旧アプリを終了して新EXEを実行してください。[更新の仕組み](docs/UPDATES.md)
 
-0.4.12はゲーム更新後の入室エラーを修正しました。ブリッジ0.2.5とJson.NET 13.0.2を内蔵しています。接続を停止していた場合は接続復元とゲーム再起動、更新案内が出た場合はセットアップとゲーム再起動を行ってください。[修正内容](docs/RUNTIME-0.4.12.md)
+0.6.0では上部設定の開閉と、スマホのブラウザーから会話を閲覧・送信する機能を追加しました。スマホ接続はTailscaleを使用し、起動時はオフです。同梱ブリッジは0.2.5です。[表示設定](docs/COMPACT-HEADER.md) · [スマホの設定](docs/MOBILE.md)
 
 接続をやり直すには **再接続** を押します。ゲームだけの状態と比べるには、接続サポートを右クリックして接続機能の無効化とゲーム再起動を選びます。[ペンタブレット](docs/TABLET-COMPATIBILITY.md)
 
@@ -48,7 +50,7 @@ Steam Bongo Catの同じ部屋の会話をまとめるWindows用チャットア�
 ## ソースと構成
 
 - [動作原理とビルド手順](docs/ARCHITECTURE.md#日本語)
-- [配布133ファイル・内蔵39ファイルのSHA-256](docs/RELEASE-FILES-0.4.12.json)
+- [0.6.0実行ファイル・内蔵接続ファイルのSHA-256](docs/RELEASE-FILES-0.6.0.json)
 - [ソース](src) · [ビルド・インストール・削除](scripts) · [テスト記録](docs/VALIDATION.md)
 - [外部コンポーネントとライセンス](licenses/THIRD-PARTY-NOTICES.md)
 

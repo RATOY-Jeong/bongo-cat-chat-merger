@@ -28,6 +28,11 @@ namespace BongoChat
         public static CultureInfo Culture(string code) { return CultureInfo.GetCultureInfo(code == "ja" ? "ja-JP" : code == "ko" ? "ko-KR" : "en-US"); }
         // Korean keys are also the bridge's existing error messages; its protocol stays unchanged.
         private static readonly string[][] Rows = {
+            new[] { "설정 펼치기 ▾", "Show settings ▾", "設定を開く ▾" },
+            new[] { "설정 접기 ▴", "Hide settings ▴", "設定を閉じる ▴" },
+            new[] { "상단 설정을 펼칩니다", "Expand the top settings", "上部の設定を開きます" },
+            new[] { "상단 설정을 접어 대화를 넓게 봅니다", "Collapse the top settings to show more chat", "上部の設定を閉じて会話を広く表示します" },
+            new[] { "상단 설정은 바뀌었지만 접기 상태를 저장하지 못했어요.", "Layout changed, but the preference could not be saved.", "表示は変更されましたが、設定を保存できませんでした。" },
             new[] { "다른 사람 상자 자동 열기", "Auto-open others' chests", "他の人の宝箱を自動で開く" },
             new[] { "내 포인트 사용 · 꺼짐", "Uses my points · off", "自分のポイント使用 · オフ" },
             new[] { "내 포인트 사용 · 방 입장 대기", "Uses my points · join a room", "自分のポイント使用 · 入室待ち" },
@@ -317,7 +322,7 @@ namespace BongoChat
                 roomTitle.Text = liveState != null && Journal.RoomIdValid(currentRoom) && !String.IsNullOrWhiteSpace(liveState.name) ? liveState.name : L("봉고캣 채팅방");
                 roomInfo.Text = Journal.RoomIdValid(currentRoom) && liveState != null ? F("참여 중 {0}명 · 실시간 대화", liveState.count) : L("같은 방의 대화를 한곳에");
             }
-            RefreshSetupLabels(); RefreshFrameLabels(); RefreshUpdateLabels(); RefreshAutoChestLabels(); RefreshOtherChestLabels(); RenderMessages(false); RefreshComposer();
+            RefreshSetupLabels(); RefreshFrameLabels(); RefreshUpdateLabels(); RefreshAutoChestLabels(); RefreshOtherChestLabels(); RefreshMobileLabels(); RefreshHeaderCollapse(); RenderMessages(false); RefreshComposer();
         }
     }
 }

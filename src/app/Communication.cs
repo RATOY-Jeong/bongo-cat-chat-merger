@@ -134,6 +134,7 @@ namespace BongoChat
                     Action failed = delegate
                     {
                         if (pendingRequest == null || pendingRequest.id != request.id) return;
+                        FinishMobileSend("rejected", "전송 요청을 만들지 못했어요.");
                         pendingRequest = null;
                         PreservePendingDraft();
                         sendNotice = "전송 요청을 만들지 못했어요: " + ex.GetType().Name;

@@ -13,7 +13,7 @@ $wpf = 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\WPF'
 if ($LASTEXITCODE -ne 0) { throw 'Fixture compilation failed.' }
 & $csc /nologo /target:exe ("/out:$run\JsonRuntimeProbe.exe") /reference:System.dll /reference:System.Core.dll (Join-Path $repo 'tests\JsonRuntimeProbe.cs') (Join-Path $repo 'src\bridge\JsonRuntimeCompatibility.cs')
 if ($LASTEXITCODE -ne 0) { throw 'JSON probe compilation failed.' }
-foreach ($test in @('SetupTests','LocalizationTests','FeatureTests','ReconnectTests','TabletCompatibilityTests','ReliabilityTests','UpdateTests','MeowFilterTests','ConversationHistoryTests','OwnSendInputTests','ComposerEnterTests','AutoChestTests','OtherChestTests','SetupUpgradeTests','JsonRuntimeTests')) {
+foreach ($test in @('SetupTests','LocalizationTests','FeatureTests','ReconnectTests','TabletCompatibilityTests','ReliabilityTests','UpdateTests','MeowFilterTests','ConversationHistoryTests','OwnSendInputTests','ComposerEnterTests','AutoChestTests','OtherChestTests','SetupUpgradeTests','JsonRuntimeTests','MobileTests','HeaderLayoutTests')) {
     & $csc /nologo /target:exe ("/out:$run\$test.exe") ("/reference:$run\BongoCatChatMerger.exe") /reference:System.dll /reference:System.Core.dll /reference:System.Xaml.dll /reference:System.Web.Extensions.dll /reference:System.IO.Compression.dll ("/reference:$wpf\PresentationFramework.dll") ("/reference:$wpf\PresentationCore.dll") ("/reference:$wpf\WindowsBase.dll") (Join-Path $repo "tests\$test.cs")
     if ($LASTEXITCODE -ne 0) { throw "Compilation failed: $test" }
     if ($test -eq 'SetupTests') {
@@ -34,4 +34,9 @@ if ($LASTEXITCODE -ne 0) { throw 'Bridge chest checks failed.' }
 if ($LASTEXITCODE -ne 0) { throw 'Other-member bridge test compilation failed.' }
 & (Join-Path $run 'BridgeOtherChestTests.exe') (Join-Path $run 'other-member-bridge-fixtures')
 if ($LASTEXITCODE -ne 0) { throw 'Other-member bridge checks failed.' }
+$node = Get-Command node -ErrorAction SilentlyContinue
+if ($node) {
+    & $node.Source (Join-Path $repo 'tests\MobilePageTests.js')
+    if ($LASTEXITCODE -ne 0) { throw 'Mobile page checks failed.' }
+} else { Write-Output 'Optional mobile JavaScript checks: install Node.js to run tests/MobilePageTests.js.' }
 Write-Output "All checks passed. Isolated fixtures: $run"

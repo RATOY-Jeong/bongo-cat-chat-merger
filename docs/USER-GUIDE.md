@@ -1,16 +1,16 @@
 # Bongo Cat Chat Merger
 
-**[Windows용 다운로드](https://github.com/RATOY-Jeong/bongo-cat-chat-merger/releases/latest)** · **버전 0.4.12**
+**[Windows용 다운로드](https://github.com/RATOY-Jeong/bongo-cat-chat-merger/releases/latest)** · **버전 0.6.0**
 
 [한국어](../README.md) · [English](../README.en.md) · [日本語](../README.ja.md)
 
 Steam 봉고캣의 같은 방 대화를 모아 보여주는 Windows 채팅 앱입니다. 게임 화면을 오가지 않고 채팅을 읽고 보낼 수 있습니다.
 
-![한국어 미리보기](assets/preview-ko.png)
+![Bongo Cat Chat Merger 0.6.0](assets/preview-ko-060.png)
 
 ## 시작하기
 
-1. 위 다운로드 페이지에서 **BongoCatChatMerger-0.4.12.exe**를 받아 실행합니다.
+1. 위 다운로드 페이지에서 **BongoCatChatMerger-0.6.0.exe**를 받아 실행합니다.
 2. 처음 한 번 언어를 선택합니다. 앱이 게임 위치와 연결 파일을 자동으로 준비합니다.
 3. 안내가 뜨면 **설치하고 게임 재시작**을 누릅니다. 게임 폴더에 쓰기 권한이 필요할 때 Windows 권한 창이 뜹니다.
 4. 봉고캣에서 원하는 방에 입장하면 채팅창이 연결됩니다.
@@ -23,6 +23,8 @@ Steam 봉고캣의 같은 방 대화를 모아 보여주는 Windows 채팅 앱�
 
 - 같은 방의 채팅 수신과 직접 전송 — Enter 전송, Shift+Enter 줄바꿈
 - 게임 이모티콘 그림 표시·숨김, 정확히 일치하는 야옹 메시지 숨김·횟수 묶음
+- 상단 설정 접기·펼치기와 상태 저장, 작은 창 배치
+- Tailscale 개인망으로 폰 브라우저에서 대화 보기·보내기
 - 다크모드, 항상 위, 창 투명도, 텍스트 선택·복사
 - 대화·닉네임 검색과 저장 — 최근 일반 대화 500개와 별도 야옹 묶음
 - 한국어·영어·일본어 선택과 설정 저장
@@ -35,7 +37,7 @@ Steam 봉고캣의 같은 방 대화를 모아 보여주는 Windows 채팅 앱�
 
 앱 시작 시 한 번 또는 **업데이트 확인**을 눌렀을 때 GitHub의 정식 버전을 조회합니다. 새 버전이 있으면 다운로드 페이지를 안내합니다. 기존 앱을 닫고 새 EXE를 실행하면 됩니다. [업데이트 확인 방식](UPDATES.md)
 
-0.4.12는 게임 업데이트 후 방 입장이 막히던 문제를 수정했습니다. 플러그인 0.2.5와 Json.NET 13.0.2가 EXE에 포함돼 있습니다. 연결을 꺼 둔 경우 **연결 복원하고 게임 재시작**, 교체 안내가 뜨면 **설치하고 게임 재시작**을 누르세요. [수정 내용](RUNTIME-0.4.12.md)
+0.6.0에서는 상단 설정을 접어 채팅 공간을 넓히고, 폰 브라우저에서도 대화를 보고 보낼 수 있습니다. 휴대폰 연결은 Tailscale을 사용하며 앱을 켤 때마다 꺼진 상태로 시작합니다. 연결 플러그인은 0.2.5를 사용합니다. [상단 접기](COMPACT-HEADER.md) · [휴대폰 연결 설정](MOBILE.md)
 
 연결 문제가 생기면 **재연결**을 눌러 보세요. 게임 자체의 문제를 비교하려면 **연결 도우미 우클릭 → 연결 기능 끄고 게임 재시작**을 사용할 수 있습니다. [펜 타블렛 안내](TABLET-COMPATIBILITY.md)
 
@@ -48,7 +50,7 @@ Steam 봉고캣의 같은 방 대화를 모아 보여주는 Windows 채팅 앱�
 ## 소스와 구성
 
 - [작동 원리와 구조](ARCHITECTURE.md#한국어) — 연결 방식, 저장 위치, 외부 통신, 직접 빌드하는 방법
-- [배포 파일 133개와 내장 파일 39개의 SHA-256](RELEASE-FILES-0.4.12.json)
+- [0.6.0 실행파일·내장 연결 파일과 SHA-256](RELEASE-FILES-0.6.0.json)
 - [소스](../src) · [빌드·설치·제거 스크립트](../scripts) · [검사 기록](VALIDATION.md)
 - [외부 구성요소와 라이선스](../licenses/THIRD-PARTY-NOTICES.md)
 

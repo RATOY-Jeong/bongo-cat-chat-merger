@@ -1,16 +1,16 @@
 # Bongo Cat Chat Merger
 
-**[Download for Windows](https://github.com/RATOY-Jeong/bongo-cat-chat-merger/releases/latest)** · **Version 0.4.12**
+**[Download for Windows](https://github.com/RATOY-Jeong/bongo-cat-chat-merger/releases/latest)** · **Version 0.6.0**
 
 [한국어](README.md) · **English** · [日本語](README.ja.md)
 
 A Windows chat companion for Steam Bongo Cat. Read the conversation in your room and send messages from a separate window.
 
-![English preview](docs/assets/preview.png)
+![Bongo Cat Chat Merger 0.6.0](docs/assets/preview-en-060.png)
 
 ## Get started
 
-1. Download **BongoCatChatMerger-0.4.12.exe** from the link above and run it.
+1. Download **BongoCatChatMerger-0.6.0.exe** from the link above and run it.
 2. Choose your language on first launch. The app finds the game and prepares the connection files.
 3. Click **Set up & restart game** when prompted. Windows requests permission if the game folder requires it.
 4. Join a room in Bongo Cat. The companion connects automatically.
@@ -23,6 +23,8 @@ Use the desktop or Start menu shortcut next time. No ZIP extraction or separate 
 
 - Live room chat and direct sending: Enter sends, Shift+Enter adds a line
 - Original emote images, exact-meow hiding and repeated-meow counts
+- Collapsible top settings with saved state and a smaller window minimum height
+- Read and send from a phone over your private Tailscale connection
 - Dark mode, always-on-top, opacity, selectable and copyable text
 - Name/message search and export: 500 ordinary events plus separate meow groups
 - English, Korean and Japanese UI with saved settings
@@ -35,7 +37,7 @@ Both chest options start off. **Opening other members' chests spends your own ga
 
 The app checks public GitHub releases once at startup or when you click **Check updates**. A newer release opens a download-page option; close the old app and run the new EXE. [Update details](docs/UPDATES.md)
 
-0.4.12 fixes room-joining failures after a game update. The EXE includes bridge 0.2.5 and Json.NET 13.0.2. Use **Restore connection & restart game** for a paused connection, or **Set up & restart game** when an upgrade is needed. [Fix details](docs/RUNTIME-0.4.12.md)
+0.6.0 adds compact, collapsible top settings and a phone browser view for reading and sending. Mobile access uses Tailscale and starts off on each launch. The included bridge remains 0.2.5. [Compact layout](docs/COMPACT-HEADER.md) · [Phone setup](docs/MOBILE.md)
 
 Use **Reconnect** to retry a connection. To compare the game with the bridge disabled, right-click **Connection helper → Disable connection & restart game**. [Pen tablet notes](docs/TABLET-COMPATIBILITY.md)
 
@@ -48,7 +50,7 @@ Journals include room/Steam IDs, names, text and timestamps. Recording starts wi
 ## Source and components
 
 - [Architecture and build instructions](docs/ARCHITECTURE.md#english)
-- [SHA-256 inventory: 133 release files and 39 embedded setup files](docs/RELEASE-FILES-0.4.12.json)
+- [0.6.0 executable and embedded connection file hashes](docs/RELEASE-FILES-0.6.0.json)
 - [Source](src) · [Build/install/removal scripts](scripts) · [Check results](docs/VALIDATION.md)
 - [Third-party components and licenses](licenses/THIRD-PARTY-NOTICES.md)
 

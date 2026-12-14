@@ -4,7 +4,7 @@
 
 ## English
 
-This is how **app 0.4.12 / bridge 0.2.5** connects to the game, what it installs, and how to build it. The release source is commit [`ee81f0513900e8872f5b7574c69632b32aa61317`](https://github.com/RATOY-Jeong/bongo-cat-chat-merger/tree/ee81f0513900e8872f5b7574c69632b32aa61317). This document was added on 2026-11-22; the original release files have not been replaced.
+This describes **app 0.6.0 / bridge 0.2.5**. Source is published at [v0.6.0](https://github.com/RATOY-Jeong/bongo-cat-chat-merger/tree/v0.6.0). [Current executable and embedded file hashes](RELEASE-FILES-0.6.0.json). The original 0.4.12 hashes and scan record below remain labeled as historical records.
 
 ### Process and data flow
 
@@ -82,11 +82,23 @@ It sends a versioned User-Agent and normal HTTP request metadata, without a GitH
 
 [Own chest opening](AUTO-CHESTS.md) and [other-member chest opening](OTHER-CHESTS.md) are separate, saved opt-ins, off by default. The bridge uses existing game controls under a current session/room lease. **Opening other people's chests spends the user's own game points.** These adapters and their permission policy are public in `BridgeAutoChests.cs`, `BridgeOtherChests.cs` and `src/shared/AutoChestProtocol.cs`. They are not required to read chat.
 
+### Optional phone access in 0.6.0
+
+[`MobileServer.cs`](../src/app/MobileServer.cs) serves the embedded [`MobilePage.html`](../src/app/MobilePage.html) on `127.0.0.1:48276` only. [`MobileConnection.cs`](../src/app/MobileConnection.cs) publishes the displayed room state and forwards phone sends through the existing game request slot. Tailscale Serve provides private HTTPS access from the user's phone; Funnel is not used. Both devices use the user's own Tailscale account.
+
+Mobile access starts off. Enabling it generates an in-memory pairing key carried in the URL fragment and used as a Bearer header. Turning it off, closing the app or rotating the key invalidates the link. Only the HTTPS origin is saved to `mobile-origin.txt`. Requests enforce exact Host/Origin checks, bounded sizes and deadlines. Phone drafts are separate from the PC editor; uncertain sends are not replayed automatically. See [phone setup and storage](MOBILE.md).
+
+[`HeaderCollapse.cs`](../src/app/HeaderCollapse.cs) stores only the layout choice in `header-layout.txt`. Hiding settings changes visibility and minimum window height while retaining the controls and their current choices.
+
+한국어: 휴대폰 연결은 기본 꺼짐이며 Tailscale 개인망과 매번 발급되는 연결 키를 사용합니다. PC와 폰의 전송은 기존 게임 연결을 함께 사용합니다. [휴대폰 안내](MOBILE.md) · [0.6.0 파일 목록](RELEASE-FILES-0.6.0.json).
+
+日本語: スマホ接続は初期状態でオフです。Tailscaleの個人ネットワークと実行中だけ有効な接続キーを使い、PCと同じゲーム接続で送信します。[スマホ接続](MOBILE.md) · [0.6.0ファイル一覧](RELEASE-FILES-0.6.0.json)。
+
 ### Build from source and verify files
 
 Use Windows PowerShell, the Windows x64 .NET Framework compiler/WPF assemblies, an installed Steam Bongo Cat, and the runtime from the full ZIP. Game assembly references are resolved from the user's own game installation. Close the game when replacing its connection files.
 
-1. Obtain the source at tag `v0.4.12` (or the exact commit above). Obtain the matching **full** release ZIP and check its SHA-256.
+1. Obtain the source at tag `v0.6.0`. Obtain the matching **full** release ZIP and check its SHA-256.
 2. Copy the ZIP's `runtime` directory into the source root, next to `src`, `scripts` and `licenses`.
 3. To compile **both our bridge and UI from source**, run:
 
@@ -127,7 +139,7 @@ To uninstall the bridge, close the game and run `Uninstall.cmd` from the full ZI
 
 ## 한국어
 
-이 문서는 **앱 0.4.12 / 플러그인 0.2.5**의 공개 검토 안내입니다. 위 영어 본문에 파일별 역할·구조·빌드 순서를 자세히 적었습니다.
+이 문서는 **앱 0.6.0 / 플러그인 0.2.5**의 공개 검토 안내입니다. 위 영어 본문에 파일별 역할·구조·빌드 순서를 자세히 적었습니다.
 
 - **직접 작성한 소스:** `src/app`(C#/WPF 창), `src/bridge`(게임 안에서 실행되는 연결 플러그인), `src/shared`(통신·옵션 검증). 빌드·설치·제거 스크립트와 테스트도 공개돼 있습니다.
 - **연결 원리:** 게임 폴더의 Doorstop `winhttp.dll` → BepInEx → 플러그인 순서로 로드됩니다. Harmony로 게임 내부 메서드를 관찰하고, 로컬 JSON 파일을 통해 별도 채팅창과 통신합니다. 단순히 화면을 읽는 방식이 아니라 게임 프로세스의 실행 환경을 바꿉니다. 게임 원본 Managed 파일을 덮어쓰지는 않습니다.
@@ -143,7 +155,7 @@ To uninstall the bridge, close the game and run `Uninstall.cmd` from the full ZI
 
 ## 日本語
 
-**アプリ0.4.12 / ブリッジ0.2.5**の公開レビュー用資料です。詳細な構造、ソースへのリンク、ビルド手順は上の英語本文にあります。
+**アプリ0.6.0 / ブリッジ0.2.5**の公開レビュー用資料です。詳細な構造、ソースへのリンク、ビルド手順は上の英語本文にあります。
 
 - 自作コードは `src/app`、`src/bridge`、`src/shared` にあり、ビルド・インストール・削除スクリプトとテストも公開しています。
 - ゲーム内のDoorstop/BepInExがブリッジを読み込み、Harmonyによるゲーム内メソッドの監視とローカルJSONファイルで通信します。画面の読み取りだけではなく、ゲームの実行環境を変更します。元のManagedファイルは上書きしません。

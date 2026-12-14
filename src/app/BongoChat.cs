@@ -16,9 +16,9 @@ using Microsoft.Win32;
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.5")]
 [assembly: System.Reflection.AssemblyTitle("Bongo Cat Chat Merger")]
 [assembly: System.Reflection.AssemblyProduct("Bongo Cat Chat Merger")]
-[assembly: System.Reflection.AssemblyVersion("0.4.12.0")]
-[assembly: System.Reflection.AssemblyFileVersion("0.4.12.0")]
-[assembly: System.Reflection.AssemblyInformationalVersion("0.4.12")]
+[assembly: System.Reflection.AssemblyVersion("0.6.0.0")]
+[assembly: System.Reflection.AssemblyFileVersion("0.6.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersion("0.6.0")]
 
 namespace BongoChat
 {
@@ -177,26 +177,33 @@ namespace BongoChat
     </Style>
   </Grid.Resources>
   <Grid.RowDefinitions><RowDefinition Height='Auto'/><RowDefinition Height='Auto'/><RowDefinition Height='Auto'/><RowDefinition Height='*'/><RowDefinition Height='Auto'/></Grid.RowDefinitions>
-  <Border Grid.Row='0' Background='#FCFCF8' Padding='22,18,22,16' BorderBrush='#DEE5E8' BorderThickness='0,0,0,1'>
-    <Grid><Grid.ColumnDefinitions><ColumnDefinition Width='Auto'/><ColumnDefinition Width='*'/><ColumnDefinition Width='Auto'/></Grid.ColumnDefinitions>
-      <Border Width='46' Height='46' Background='#FFE36B' CornerRadius='15' Margin='0,0,13,0'>
+  <Border Grid.Row='0' Background='#FCFCF8' Padding='16,10' BorderBrush='#DEE5E8' BorderThickness='0,0,0,1'>
+    <Grid><Grid.RowDefinitions><RowDefinition Height='Auto'/><RowDefinition Height='Auto'/></Grid.RowDefinitions>
+      <Grid><Grid.ColumnDefinitions><ColumnDefinition Width='Auto'/><ColumnDefinition Width='*'/><ColumnDefinition Width='Auto'/></Grid.ColumnDefinitions>
+      <Border x:Name='HeaderIcon' Width='46' Height='46' Background='#FFE36B' CornerRadius='15' Margin='0,0,13,0'>
         <TextBlock Text='냥' Foreground='#41391C' FontSize='22' FontWeight='Bold' VerticalAlignment='Center' HorizontalAlignment='Center'/>
       </Border>
-      <StackPanel Grid.Column='1' VerticalAlignment='Center'><TextBlock Text='BONGO CAT CHAT MERGER' FontSize='9' FontWeight='Bold' Foreground='#8B918D' Margin='0,0,0,4' TextTrimming='CharacterEllipsis' ToolTip='Bongo Cat Chat Merger'/>
+      <StackPanel Grid.Column='1' VerticalAlignment='Center'><TextBlock x:Name='HeaderBrand' Text='BONGO CAT CHAT MERGER' FontSize='9' FontWeight='Bold' Foreground='#8B918D' Margin='0,0,0,4' TextTrimming='CharacterEllipsis' ToolTip='Bongo Cat Chat Merger'/>
         <TextBlock x:Name='RoomTitle' Text='봉고캣 채팅방' FontSize='18' FontWeight='SemiBold' Foreground='#263A46' TextTrimming='CharacterEllipsis'/>
         <TextBlock x:Name='RoomInfo' Text='같은 방의 대화를 한곳에' Foreground='#84909A' FontSize='11' Margin='0,5,0,0'/>
       </StackPanel>
-      <StackPanel Grid.Column='2' VerticalAlignment='Center' Margin='14,0,0,0'>
+      <Button x:Name='HeaderToggle' Grid.Column='2' Content='설정 펼치기 ▾' FontSize='11' Padding='10,6' Margin='12,0,0,0' VerticalAlignment='Center'/>
+      </Grid>
+      <Grid x:Name='HeaderSettings' Grid.Row='1' Margin='0,14,0,0'><Grid.ColumnDefinitions><ColumnDefinition Width='*'/><ColumnDefinition Width='*'/></Grid.ColumnDefinitions>
+      <StackPanel Margin='0,0,12,0'>
         <CheckBox x:Name='DarkMode' Content='다크 모드' Foreground='#667682' Margin='0,0,0,10'/>
         <CheckBox x:Name='Pin' Content='항상 위' Foreground='#667682' Margin='0,0,0,10'/>
         <CheckBox x:Name='ShowEmotes' Content='이모티콘 표시' Foreground='#667682' ToolTip='끄면 이모티콘을 대화 목록과 검색에서 숨깁니다. 기록은 보존됩니다.'/>
         <CheckBox x:Name='HideMeows' Content='야옹 메시지 숨기기' Foreground='#667682' Margin='0,10,0,0' ToolTip='게임의 언어별 야옹 문구와 메시지 전체가 같을 때만 숨깁니다. 원본 기록은 보존됩니다.'/>
-        <CheckBox x:Name='AutoChests' Content='상자 자동 열기' Foreground='#667682' Margin='0,10,0,0'/>
+        <ComboBox x:Name='Language' Width='120' FontSize='11' Margin='0,12,0,0' HorizontalAlignment='Left'/>
+      </StackPanel>
+      <StackPanel Grid.Column='1'>
+        <CheckBox x:Name='AutoChests' Content='상자 자동 열기' Foreground='#667682'/>
         <TextBlock x:Name='AutoChestHint' Text='자동 열기 꺼짐' Foreground='#718799' FontSize='9' TextWrapping='Wrap' MaxWidth='150' Margin='0,4,0,0'/>
         <CheckBox x:Name='AutoOtherChests' Foreground='#667682' Margin='0,10,0,0'><TextBlock x:Name='AutoOtherChestLabel' Text='다른 사람 상자 자동 열기' TextWrapping='Wrap' MaxWidth='135'/></CheckBox>
         <TextBlock x:Name='AutoOtherChestHint' Text='내 포인트 사용 · 꺼짐' Foreground='#718799' FontSize='9' TextWrapping='Wrap' MaxWidth='150' Margin='0,4,0,0'/>
-        <ComboBox x:Name='Language' Width='120' FontSize='11' Margin='0,9,0,0' HorizontalAlignment='Left'/>
       </StackPanel>
+      </Grid>
     </Grid>
   </Border>
   <Border x:Name='Status' Grid.Row='1' Background='#FFF3CA' Padding='20,11'>
@@ -253,7 +260,8 @@ namespace BongoChat
             language = UiText.IsLanguage(languageOverride) ? languageOverride : UiText.ReadPreference() ?? "en";
             Title = "Bongo Cat Chat Merger " + Program.DisplayVersion;
             WindowStyle = WindowStyle.None; AllowsTransparency = true; Background = Brushes.Transparent; ResizeMode = ResizeMode.CanResizeWithGrip;
-            Width = 510; Height = 790; MinWidth = 420; MinHeight = 560;
+            headerCollapsed = ReadHeaderPreference();
+            Width = 510; Height = headerCollapsed ? 640 : 790; MinWidth = 420; MinHeight = 480;
             FontFamily = new FontFamily("Malgun Gothic");
             FontSize = 13;
             WindowStartupLocation = WindowStartupLocation.CenterScreen;
@@ -289,6 +297,8 @@ namespace BongoChat
             InitializeTransparentFrame(root);
             InitializeUpdates(root);
             InitializeLanguage(root);
+            InitializeMobile(root);
+            InitializeHeaderCollapse(root);
             if (demo) LoadDemo();
             else
             {
@@ -546,7 +556,7 @@ namespace BongoChat
 
     public static class Program
     {
-        public const string DisplayVersion = "0.4.12";
+        public const string DisplayVersion = "0.6.0";
         private static System.Threading.Mutex instanceMutex;
         private static System.Threading.EventWaitHandle activateEvent;
         private static bool ownsInstance;
